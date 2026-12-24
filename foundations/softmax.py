@@ -11,6 +11,6 @@ class Solution:
 
         exp_z = z - np.max(z)
         num_ = np.exp( exp_z )
-        denom_ = np.sum( np.exp( exp_z ) )
+        denom_ = np.sum( num_ )
 
         return np.round( num_ / denom_, 4 )
