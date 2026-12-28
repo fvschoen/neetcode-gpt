@@ -36,22 +36,24 @@ class Solution:
         torch.manual_seed(0)
         weights = []
         for i in range(num_layers):
-            if i == 0: weights.append( torch.randn(hidden_dim, input_dim) )
+            if i == 0: 
+               in_dim = input_dim
             else:
-                weights.append( torch.randn(hidden_dim, hidden_dim) )
+                in_dim = hidden_dim
+            out_dim = hidden_dim
 
-        
-        if init_type == 'kaiming':
-            std = math.sqrt(2.0 / input_dim)
-        elif init_type == 'xavier':
-            std = math.sqrt(2.0 / (input_dim + hidden_dim))
-        else:
-            std = 1
+            if init_type == 'kaiming':
+                std = math.sqrt(2.0 / input_dim)
+            elif init_type == 'xavier':
+                std = math.sqrt(2.0 / (input_dim + hidden_dim))
+            else:
+                std = 1
+            weights.append(torch.randn(out_dim, in_dim) * std)
 
         x = torch.randn(1, input_dim)
         acts = []
         for W in weights:
-            x = torch.relu(x @ W.T) * std
+            x = torch.relu(x @ W.T)
             acts.append(round(x.std().item(), 2))
         return acts
 
