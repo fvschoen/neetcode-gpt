@@ -43,9 +43,9 @@ class Solution:
             out_dim = hidden_dim
 
             if init_type == 'kaiming':
-                std = math.sqrt(2.0 / input_dim)
+                std = math.sqrt(2.0 / in_dim)
             elif init_type == 'xavier':
-                std = math.sqrt(2.0 / (input_dim + hidden_dim))
+                std = math.sqrt(2.0 / (in_dim + out_dim))
             else:
                 std = 1
             weights.append(torch.randn(out_dim, in_dim) * std)
